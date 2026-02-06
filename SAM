@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 380px;
+      width: 90%;
+      position: relative;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #ccc;
+      color: #555;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Type your name first 😌</p>
+    <input type="text" id="name" placeholder="Your name here" />
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💘</button>
+      <button class="no" id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    function moveNoButton() {
+      const padding = 80;
+      const x = Math.random() * (window.innerWidth - padding);
+      const y = Math.random() * (window.innerHeight - padding);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    // Runs away on hover (desktop)
+    noBtn.addEventListener('mouseover', moveNoButton);
+
+    // Runs away on touch (mobile)
+    noBtn.addEventListener('touchstart', moveNoButton);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    function sayYes() {
+      const name = document.getElementById('name').value || 'My Love';
+      document.getElementById('music').play();
+
+      document.body.innerHTML = `
+        <div style="height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(135deg,#ff758c,#ff7eb3); font-family:Poppins,sans-serif; text-align:center; color:white; padding:20px;">
+          <div>
+            <h1>Yayyy ${name}! 🥰💖</h1>
+            <p>You just made my Valentine's Day unforgettable 💐</p>
+            <p>See you on Feb 14 😌❤️</p>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
